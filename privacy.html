@@ -8,7 +8,18 @@
 .sitebar nav a{margin-left:18px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#5E564A;text-decoration:none}
 .sitebar nav a:hover,.sitebar nav a.on{color:#8F6D2A}
 .sitefoot{padding:34px 5vw;text-align:center;font-family:'Nunito Sans',system-ui,sans-serif;font-size:.85rem;color:#5E564A;border-top:1px solid #EFE6D3;background:#FEFCF8}
-.sitefoot a{color:#8F6D2A}</style></head><body>
+.sitefoot a{color:#8F6D2A}</style><style>
+.ask{background:#F7F0E2;padding:54px 6vw;font-family:'Nunito Sans',system-ui,sans-serif;color:#2E2A25;text-align:center}
+.ask h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(1.5rem,4vw,2rem);margin:0 0 8px}
+.ask p{margin:0 auto 22px;max-width:520px;color:#5E564A;line-height:1.6}
+.ask form{max-width:520px;margin:0 auto;display:grid;gap:12px;text-align:left}
+.ask input,.ask textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #D9CBAE;border-radius:8px;background:#FFFDF8;font:inherit;color:#2E2A25}
+.ask textarea{min-height:120px;resize:vertical}
+.ask button{padding:14px 22px;border:0;border-radius:999px;background:#8F6D2A;color:#FFFDF8;font:inherit;font-weight:600;cursor:pointer}
+.ask button:disabled{opacity:.6}
+.ask .ok{display:none;color:#5E564A;font-size:1.05rem;padding:18px 0}
+.ask .hp{position:absolute;left:-9999px}
+</style></head><body>
 <header class="sitebar"><a class="b" href="index.html">VOCAL ALCHEMY</a><nav><a href="index.html">Home</a><a href="music-album.html">Music</a><a href="vocal-alchemy.html">Vocal Alchemy</a><a href="online-courses.html">Online courses</a><a href="sessions.html">Sessions</a><a href="freegifts-692675.html">Free gifts</a><a href="calendar.html">Calendar</a></nav></header>
 <!-- suyana-privacy-embed.html: paste this whole block into a Weebly "Embed Code" element -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;1,6..12,400&display=swap">
@@ -197,5 +208,9 @@
 </div>
 
 
+<section class="ask" id="ask"><h2>Questions? Send me a message</h2><p>Ask me anything about the workshops, sessions or retreat. I read every message and reply personally.</p>
+<form id="askform"><input type="text" name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Your email" required><textarea name="message" placeholder="Your question" required></textarea><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off"><input type="hidden" name="_subject" value="Question via suyana.net"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="page" value="privacy.html"><button type="submit">Send</button></form>
+<div class="ok" id="askok">Thank you. Your message is on its way, I'll get back to you soon.</div></section>
+<script>(function(){var f=document.getElementById('askform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';fetch('https://formsubmit.co/ajax/info@suyana.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('askok').style.display='block'}).catch(function(){b.disabled=false;b.textContent='Send';alert('Something went wrong. Please email info@suyana.net directly.')})})})();</script>
 <footer class="sitefoot">Vocal Alchemy · Suyana · <a href="mailto:info@suyana.net">info@suyana.net</a> · <a href="contact.html">Contact</a> · <a href="newsletter.html">Newsletter</a> · <a href="privacy.html">Privacy</a> · <a href="general-terms--conditions1.html">Terms</a></footer>
 </body></html>
