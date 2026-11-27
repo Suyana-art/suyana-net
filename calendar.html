@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>Calendar - Suyana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#FEFCF8;color-scheme:light}
+.sitebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px 5vw;background:#FEFCF8;border-bottom:1px solid #EFE6D3;font-family:'Nunito Sans',system-ui,sans-serif;position:relative;z-index:5}
+.sitebar a.b{font-family:'Marcellus',Georgia,serif;letter-spacing:.12em;color:#2E2A25;text-decoration:none;font-size:1.2rem}
+.sitebar nav a{margin-left:18px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#5E564A;text-decoration:none}
+.sitebar nav a:hover,.sitebar nav a.on{color:#8F6D2A}
+.sitefoot{padding:34px 5vw;text-align:center;font-family:'Nunito Sans',system-ui,sans-serif;font-size:.85rem;color:#5E564A;border-top:1px solid #EFE6D3;background:#FEFCF8}
+.sitefoot a{color:#8F6D2A}</style></head><body>
+<header class="sitebar"><a class="b" href="index.html">VOCAL ALCHEMY</a><nav><a href="index.html">Home</a><a href="music-album.html">Music</a><a href="vocal-alchemy.html">Vocal Alchemy</a><a href="online-courses.html">Online courses</a><a href="sessions.html">Sessions</a><a href="freegifts-692675.html">Free gifts</a><a href="calendar.html" class=on>Calendar</a></nav></header>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+#va-cal{--gold:#b08d57;--gold-soft:#d9c3a0;--beige:#f6f0e6;--ink:#3a3128;--muted:#7a6e60;--line:#e6dccb;
+  max-width:860px;margin:0 auto;padding:10px 16px 50px;font-family:'Jost',sans-serif;color:var(--ink);font-weight:300;box-sizing:border-box}
+#va-cal *{box-sizing:border-box}
+#va-cal .va-intro{text-align:center;margin:10px 0 26px}
+#va-cal .va-flower{width:46px;height:46px;opacity:.85}
+#va-cal .va-intro h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:2.3rem;letter-spacing:.06em;margin:8px 0 4px;color:var(--ink)}
+#va-cal .va-intro p{margin:0;color:var(--muted);font-size:1rem}
+#va-cal .va-filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 34px}
+#va-cal .va-chip{font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--gold-soft);
+  background:#fff;color:var(--ink);border-radius:30px;cursor:pointer;transition:all .2s}
+#va-cal .va-chip:hover{border-color:var(--gold)}
+#va-cal .va-chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+#va-cal .va-year{display:flex;align-items:center;gap:16px;margin:40px 0 6px}
+#va-cal .va-year span{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);font-weight:500}
+#va-cal .va-year:after{content:"";flex:1;height:1px;background:var(--line)}
+#va-cal .va-yearnote{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+#va-cal .va-item{display:grid;grid-template-columns:86px 1fr auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:18px 22px;margin:12px 0;transition:all .25s}
+#va-cal .va-item:hover{border-color:var(--gold-soft);box-shadow:0 8px 24px rgba(176,141,87,.12);transform:translateY(-2px)}
+#va-cal .va-date{background:var(--beige);border-radius:10px;text-align:center;padding:12px 6px;line-height:1.1}
+#va-cal .va-date b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;color:var(--ink)}
+#va-cal .va-date i{font-style:normal;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500}
+#va-cal .va-type{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500}
+#va-cal .va-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;margin:2px 0 3px;line-height:1.15}
+#va-cal .va-sub{color:var(--muted);font-size:.95rem}
+#va-cal .va-tag{display:inline-block;margin-top:9px;font-size:.78rem;color:var(--muted);background:var(--beige);padding:4px 11px;border-radius:20px}
+#va-cal .va-btn{display:inline-block;text-decoration:none;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--gold);
+  border:1px solid var(--gold);padding:11px 22px;border-radius:30px;white-space:nowrap;transition:all .2s}
+#va-cal .va-btn:hover{background:var(--gold);color:#fff}
+#va-cal .va-session{margin:44px 0 0;text-align:center;background:var(--beige);border-radius:14px;padding:26px 20px}
+#va-cal .va-session p{margin:0 0 14px;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic}
+#va-cal .va-empty{text-align:center;color:var(--muted);padding:30px 0}
+@media(max-width:640px){
+  #va-cal .va-item{grid-template-columns:70px 1fr;gap:16px;padding:16px}
+  #va-cal .va-action{grid-column:1 / -1}
+  #va-cal .va-btn{display:block;text-align:center}
+  #va-cal .va-intro h2{font-size:1.9rem}
+}
+</style>
+
+<div id="va-cal">
+  <div class="va-intro">
+    <svg class="va-flower" viewBox="0 0 100 100" fill="none" stroke="#b08d57" stroke-width="1.6">
+      <circle cx="50" cy="50" r="16"/><circle cx="50" cy="34" r="16"/><circle cx="50" cy="66" r="16"/>
+      <circle cx="36.1" cy="42" r="16"/><circle cx="63.9" cy="42" r="16"/>
+      <circle cx="36.1" cy="58" r="16"/><circle cx="63.9" cy="58" r="16"/>
+    </svg>
+    <h2>Calendar</h2>
+    <p>Workshops, retreat, training and circles</p>
+  </div>
+
+  <div class="va-filters" id="va-filters"></div>
+  <div id="va-list"></div>
+
+  <div class="va-session">
+    <p>Prefer one-to-one? Sessions are available throughout the year.</p>
+    <a class="va-btn" href="https://www.suyana.net/healingsessions.html">1-1 Sessions</a>
+  </div>
+</div>
+
+<script>
+/* ===== EDIT YOUR DATES HERE =====
+   One line per event. Copy a line, change the details.
+   start / end format: YYYY-MM-DD   (single day: same date twice)
+   type: workshop | retreat | training | circle | yoga
+   support: true shows "Support tickets available"
+   link: leave empty ('') and the button is hidden
+   Events disappear automatically the day after they end. */
+var EVENTS = [
+ {start:'2026-11-14',end:'2026-11-15',type:'workshop',title:'Opening of the Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/weekend-voice-workshop.html',cta:'Read more',support:true},
+ {start:'2026-11-22',end:'2026-11-22',type:'yoga',title:'Yin yoga with live music',sub:'YinTune at PLOOY yoga studio \u00b7 16:30-18:00',link:'https://www.momoyoga.com/plooy/event/da60626b-c4ab-418a-9c9d-788522208133',cta:'More info',support:false},
+ {start:'2027-01-16',end:'2027-01-17',type:'workshop',title:'Opening of the Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/weekend-voice-workshop.html',cta:'Read more',support:true},
+ {start:'2027-02-27',end:'2027-02-28',type:'workshop',title:'Awaken Your Healing Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/healingvoice.html',cta:'Read more',support:true},
+ {start:'2027-03-20',end:'2027-03-21',type:'workshop',title:'Vocal Empowerment',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/vocal-empowerment.html',cta:'Read more',support:true},
+ {start:'2027-04-03',end:'2027-04-04',type:'workshop',title:'Opening of the Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/weekend-voice-workshop.html',cta:'Read more',support:true},
+ {start:'2027-07-22',end:'2027-07-25',type:'retreat',title:'Women of Light',sub:'4-day healing retreat \u00b7 Koningsteen',link:'https://www.suyana.net/womenoflight.html',cta:'Read more',support:false},
+ {start:'2027-09-18',end:'2027-09-19',type:'workshop',title:'Opening of the Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/weekend-voice-workshop.html',cta:'Read more',support:true},
+ {start:'2027-10-23',end:'2027-10-24',type:'workshop',title:'Awaken Your Healing Voice',sub:'2-day transformational voice workshop',link:'https://www.suyana.net/healingvoice.html',cta:'Read more',support:true},
+ {start:'2027-11-19',end:'2027-11-21',type:'training',title:'Vocal Healing Training',sub:'Training \u00b7 Weekend 1 \u00b7 Friday evening to Sunday',link:'https://www.suyana.net/training.html',cta:'Read more',support:false}
+ /* PAUSED: 2028 training dates. To bring them back, put a comma after the November line above and move these lines out of this comment.
+ {start:'2028-02-04',end:'2028-02-06',type:'training',title:'Vocal Healing Training',sub:'Training \u00b7 Weekend 2 \u00b7 Friday evening to Sunday',link:'https://www.suyana.net/training.html',cta:'Read more',support:false},
+ {start:'2028-05-05',end:'2028-05-07',type:'training',title:'Vocal Healing Training',sub:'Training \u00b7 Weekend 3 \u00b7 Friday evening to Sunday',link:'https://www.suyana.net/training.html',cta:'Read more',support:false},
+ {start:'2028-09-15',end:'2028-09-17',type:'training',title:'Vocal Healing Training',sub:'Training \u00b7 Weekend 4 \u00b7 Friday evening to Sunday',link:'https://www.suyana.net/training.html',cta:'Read more',support:false},
+ {start:'2028-12-01',end:'2028-12-03',type:'training',title:'Vocal Healing Training',sub:'Training \u00b7 Weekend 5 \u00b7 Friday evening to Sunday',link:'https://www.suyana.net/training.html',cta:'Read more',support:false}   (or 8-10 Dec, not decided yet)
+ */
+];
+var YEAR_NOTES = {'2027':'More dates and offerings in the making.'};
+/* ===== END OF DATES ===== */
+
+(function(){
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TYPES={workshop:'Workshop',retreat:'Retreat',training:'Training',circle:'Song circle',yoga:'Yin yoga'};
+  var FILTERS=[['all','All'],['workshop','Workshops'],['retreat','Retreat'],['training','Training'],['circle','Song circle'],['yoga','Yin yoga']];
+  var current='all';
+  var now=new Date(); now.setHours(0,0,0,0);
+
+  function p(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+  var upcoming=EVENTS.filter(function(e){return p(e.end)>=now;})
+                     .sort(function(a,b){return p(a.start)-p(b.start);});
+
+  var fEl=document.getElementById('va-filters'), lEl=document.getElementById('va-list');
+
+  function renderFilters(){
+    var present={};upcoming.forEach(function(e){present[e.type]=1;});
+    fEl.innerHTML='';
+    FILTERS.forEach(function(f){
+      if(f[0]!=='all'&&!present[f[0]])return;
+      var b=document.createElement('button');
+      b.className='va-chip'+(current===f[0]?' on':'');
+      b.textContent=f[1];
+      b.onclick=function(){current=f[0];renderFilters();renderList();};
+      fEl.appendChild(b);
+    });
+  }
+
+  function dayLabel(e){
+    var s=p(e.start),en=p(e.end);
+    return s.getTime()===en.getTime()?''+s.getDate():s.getDate()+'\u2013'+en.getDate();
+  }
+
+  function renderList(){
+    var items=upcoming.filter(function(e){return current==='all'||e.type===current;});
+    if(!items.length){lEl.innerHTML='<div class="va-empty">No dates in this category right now.</div>';return;}
+    var html='',lastYear='';
+    items.forEach(function(e){
+      var s=p(e.start),y=s.getFullYear();
+      if(y!==lastYear){
+        html+='<div class="va-year"><span>'+y+'</span></div>';
+        if(YEAR_NOTES[y])html+='<div class="va-yearnote">'+YEAR_NOTES[y]+'</div>';
+        lastYear=y;
+      }
+      html+='<div class="va-item">'
+        +'<div class="va-date"><b>'+dayLabel(e)+'</b><i>'+M[s.getMonth()]+'</i></div>'
+        +'<div><div class="va-type">'+TYPES[e.type]+'</div>'
+        +'<div class="va-title">'+e.title+'</div>'
+        +'<div class="va-sub">'+e.sub+'</div>'
+        +(e.support?'<span class="va-tag">Support tickets available</span>':'')
+        +'</div>'
+        +(e.link?'<div class="va-action"><a class="va-btn" href="'+e.link+'">'+e.cta+'</a></div>':'<div></div>')
+        +'</div>';
+    });
+    lEl.innerHTML=html;
+  }
+
+  renderFilters();renderList();
+})();
+</script>
+
+<footer class="sitefoot">Vocal Alchemy · Suyana · <a href="mailto:info@suyana.net">info@suyana.net</a> · <a href="contact.html">Contact</a> · <a href="newsletter.html">Newsletter</a> · <a href="privacy.html">Privacy</a> · <a href="general-terms--conditions1.html">Terms</a></footer>
+</body></html>
