@@ -340,7 +340,7 @@
 </div>
 
 
-<section class="ask" id="ask"><h2>Questions? Send me a message</h2><p>Ask me anything about the workshops, sessions or retreat. I read every message and reply personally.</p>
+<section class="ask" id="ask"><h2>Questions? Send me a message</h2><p>Ask me anything about the workshops, sessions or retreat.</p>
 <form id="askform"><input type="text" name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Your email" required><textarea name="message" placeholder="Your question" required></textarea><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off"><input type="hidden" name="_subject" value="Question via suyana.net"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="page" value="online-courses.html"><button type="submit">Send</button></form>
 <div class="ok" id="askok">Thank you. Your message is on its way, I'll get back to you soon.</div></section>
 <script>(function(){var f=document.getElementById('askform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';fetch('https://formsubmit.co/ajax/info@suyana.net',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(function(r){if(!r.ok)throw 0;f.style.display='none';document.getElementById('askok').style.display='block'}).catch(function(){b.disabled=false;b.textContent='Send';alert('Something went wrong. Please email info@suyana.net directly.')})})})();</script>
